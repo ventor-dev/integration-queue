@@ -40,6 +40,11 @@ You can postpone method calls to be executed asynchronously:
 
 Release Notes
 -------------
+* 1.0.14 (2026-12-18)
+    - Fixed a test of the job run endpoint (``/queue_job/runjob``) that failed
+      on Odoo 20 when the Website app is installed. Odoo.sh development builds
+      of such databases were red. Only the test changed.
+
 * 1.0.13 (2026-12-18)
     - Fixed Odoo processes that stopped up to 5 seconds late. When the job
       runner of a process waited to try again (for example, because another
