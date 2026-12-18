@@ -40,6 +40,13 @@ You can postpone method calls to be executed asynchronously:
 
 Release Notes
 -------------
+* 1.0.11 (2026-12-18)
+    - Fixed Odoo processes that stopped up to 5 seconds late. When the job
+      runner of a process waited to try again (for example, because another
+      process was the master runner), a stop request did not end the wait.
+      Hosts such as Odoo.sh could kill the process before it exited. Port of
+      `OCA/queue#1011 <https://github.com/OCA/queue/pull/1011>`_.
+
 * 1.0.10 (2026-10-22)
     - Fixed jobs recomputing stored fields with an empty user and no company
       on mid-job commits: ``/queue_job/runjob`` now switches the whole request
