@@ -56,14 +56,19 @@ class TestRunJobHttp(HttpCase):
         self.assertTrue(captured["company_id"])
 
     def test_runjob_without_update_env_leaves_uid_none(self):
-        # Guards the test above: without update_env the default env keeps the
-        # uid=None / no-company state of auth="none", which is the behavior of
-        # the former ``env = http.request.env(user=SUPERUSER_ID)``.
-        def no_op_update_env(self_, user=None, context=None, su=None):
-            pass
+        # Guards the test above: without the switch to the superuser the
+        # default env keeps the uid=None / no-company state of auth="none",
+        # which is the behavior of the former
+        # ``env = http.request.env(user=SUPERUSER_ID)``. Only the user change
+        # is dropped: routing still updates the context through update_env
+        # (``website`` puts ``host_id`` there and needs it).
+        update_env = http.requestlib.Request.update_env
+
+        def update_env_without_user(self_, user=None, context=None, su=None):
+            update_env(self_, context=context, su=su)
 
         with mock.patch.object(
-            http.requestlib.Request, "update_env", no_op_update_env
+            http.requestlib.Request, "update_env", update_env_without_user
         ):
             captured = self._capture_default_env_at_perform()
 
